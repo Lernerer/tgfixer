@@ -1,0 +1,312 @@
+[
+  {
+    "id": 1,
+    "priority": 9000,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "tg://join?invite=\\1"
+      }
+    },
+    "condition": {
+      "regexFilter": "^https?://(?:www\\.)?(?:t\\.me|telegram\\.me|telegram\\.dog)/(?:\\+|%2B|joinchat/)([a-zA-Z0-9_-]+).*$",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 8000,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "tg://resolve?domain=\\1&post=\\2"
+      }
+    },
+    "condition": {
+      "regexFilter": "^https?://(?:www\\.)?(?:t\\.me|telegram\\.me|telegram\\.dog)/([a-zA-Z0-9_]{5,})/([0-9]+).*$",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 7000,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "tg://privatepost?channel=\\1&post=\\2"
+      }
+    },
+    "condition": {
+      "regexFilter": "^https?://(?:www\\.)?(?:t\\.me|telegram\\.me|telegram\\.dog)/c/([0-9]+)/([0-9]+).*$",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "priority": 6000,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "tg://resolve?domain=\\1&preview=1"
+      }
+    },
+    "condition": {
+      "regexFilter": "^https?://(?:www\\.)?(?:t\\.me|telegram\\.me|telegram\\.dog)/s/([a-zA-Z0-9_]{5,}).*$",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "priority": 5000,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "tg://resolve?domain=\\1"
+      }
+    },
+    "condition": {
+      "regexFilter": "^https?://(?:www\\.)?(?:t\\.me|telegram\\.me|telegram\\.dog)/([a-zA-Z0-9_]{5,})(?:[/?#]|$).*$",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "priority": 9000,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "https://t.me/+\\1"
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "youtube.com"
+      ],
+      "regexFilter": "^.*redirect\\?.*q=.*(?:t\\.me|telegram\\.me|telegram\\.dog)%2F(?:%2B|joinchat%2F)([a-zA-Z0-9_-]+).*$",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "priority": 8000,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "https://t.me/\\1/\\2"
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "youtube.com"
+      ],
+      "regexFilter": "^.*redirect\\?.*q=.*(?:t\\.me|telegram\\.me|telegram\\.dog)%2F([a-zA-Z0-9_]{5,})%2F([0-9]+).*$",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "priority": 7000,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "https://t.me/c/\\1/\\2"
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "youtube.com"
+      ],
+      "regexFilter": "^.*redirect\\?.*q=.*(?:t\\.me|telegram\\.me|telegram\\.dog)%2Fc%2F([0-9]+)%2F([0-9]+).*$",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "priority": 5000,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "https://t.me/\\1"
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "youtube.com"
+      ],
+      "regexFilter": "^.*redirect\\?.*q=.*(?:t\\.me|telegram\\.me|telegram\\.dog)%2F([a-zA-Z0-9_]{5,}).*$",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "priority": 10000,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "regexFilter": "^https?://(?:www\\.)?(?:t\\.me|telegram\\.me|telegram\\.dog)/(?:share|addstickers|addemoji|addtheme)(?:[/?#]|$)",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 11,
+    "priority": 10000,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "regexFilter": "^https?://(?:www\\.)?(?:t\\.me|telegram\\.me|telegram\\.dog)/(?:login|confirmphone|setlanguage|settheme)(?:[/?#]|$)",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 12,
+    "priority": 10000,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "regexFilter": "^https?://(?:www\\.)?(?:t\\.me|telegram\\.me|telegram\\.dog)/(?:proxy|socks|contact)(?:[/?#]|$)",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 13,
+    "priority": 10000,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "regexFilter": "^https?://(?:www\\.)?(?:t\\.me|telegram\\.me|telegram\\.dog)/(?:invoice|giftcode)(?:[/?#]|$)",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 14,
+    "priority": 8600,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "tg://resolve?domain=\\1&post=\\2&comment=\\3"
+      }
+    },
+    "condition": {
+      "regexFilter": "^https?://(?:www\\.)?(?:t\\.me|telegram\\.me|telegram\\.dog)/([a-zA-Z0-9_]{5,})/([0-9]+)/([0-9]+).*$",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 15,
+    "priority": 8550,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "tg://resolve?domain=\\1&post=\\2&comment=\\3"
+      }
+    },
+    "condition": {
+      "regexFilter": "^https?://(?:www\\.)?(?:t\\.me|telegram\\.me|telegram\\.dog)/([a-zA-Z0-9_]{5,})/([0-9]+)\\?comment=([0-9]+).*$",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 16,
+    "priority": 6500,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "tg://resolve?domain=\\1&post=\\2"
+      }
+    },
+    "condition": {
+      "regexFilter": "^https?://(?:www\\.)?(?:t\\.me|telegram\\.me|telegram\\.dog)/s/([a-zA-Z0-9_]{5,})/([0-9]+).*$",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 17,
+    "priority": 5500,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "tg://resolve?domain=\\1&\\2=\\3"
+      }
+    },
+    "condition": {
+      "regexFilter": "^https?://(?:www\\.)?(?:t\\.me|telegram\\.me|telegram\\.dog)/([a-zA-Z0-9_]{5,})\\?(start|startgroup|startapp)=([a-zA-Z0-9_-]+).*$",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 18,
+    "priority": 8600,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "https://t.me/\\1/\\2/\\3"
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "youtube.com"
+      ],
+      "regexFilter": "^.*redirect\\?.*q=.*(?:t\\.me|telegram\\.me|telegram\\.dog)%2F([a-zA-Z0-9_]{5,})%2F([0-9]+)%2F([0-9]+).*$",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 19,
+    "priority": 8600,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "https://t.me/\\1?\\2=\\3"
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "youtube.com"
+      ],
+      "regexFilter": "^.*redirect\\?.*q=.*(?:t\\.me|telegram\\.me|telegram\\.dog)%2F([a-zA-Z0-9_]{5,})%3F(start|startgroup|startapp)%3D([a-zA-Z0-9_-]+).*$",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  }
+]

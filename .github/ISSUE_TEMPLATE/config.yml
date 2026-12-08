@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Как установить расширение
+    url: https://github.com/Lernerer/tgfixer#установка
+    about: Инструкция для Chrome, Edge и других Chromium-браузеров.
+  - name: Приватность
+    url: https://github.com/Lernerer/tgfixer#приватность
+    about: Какие данные обрабатывает расширение.
+  - name: Вопросы по NetFix
+    url: https://github.com/rupleide/NetFix/issues
+    about: Проблемы с сетью и обходом блокировок — это проект NetFix.

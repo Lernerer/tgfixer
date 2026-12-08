@@ -1,0 +1,16 @@
+{
+  "name": "tgfixer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome MV3 extension that opens t.me links in Telegram Desktop.",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "package": "node scripts/package.mjs",
+    "release": "npm run validate && npm run package"
+  },
+  "devDependencies": {
+    "fflate": "^0.8.2"
+  }
+}

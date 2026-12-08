@@ -1,0 +1,40 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Проверка правил и сборка
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Установка зависимостей
+        run: npm ci
+
+      - name: Проверка manifest.json и rules.json
+        run: npm run validate
+
+      - name: Сборка zip
+        run: npm run package
+
+      - name: Артефакт
+        uses: actions/upload-artifact@v4
+        with:
+          name: TgFixer_Desktop
+          path: |
+            dist/*.zip
+            dist/*.sha256
+          if-no-files-found: error

@@ -1,0 +1,81 @@
+name: Сообщение об ошибке
+description: Ссылка не открылась, открылась не там или расширение не установилось.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за отчёт. Чем точнее данные, тем быстрее получится воспроизвести проблему.
+        Не прикладывай приватные ссылки, если не хочешь ими делиться: достаточно структуры ссылки.
+
+  - type: input
+    id: version
+    attributes:
+      label: Версия TgFixer
+      description: Смотри в `chrome://extensions` на карточке расширения.
+      placeholder: 1.2.1
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Браузер и версия
+      placeholder: Chrome 158.0.8127.37
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Операционная система
+      placeholder: Windows 11 24H2
+    validations:
+      required: true
+
+  - type: input
+    id: link
+    attributes:
+      label: Ссылка, на которой воспроизводится проблема
+      description: Можно заменить приватные части на `<name>` или `<id>`.
+      placeholder: https://t.me/<name>/<post>
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Что должно было произойти
+      placeholder: Должен открыться Telegram Desktop на посте 123.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Что произошло на самом деле
+      placeholder: Открылся сайт t.me / about:blank#blocked / ничего.
+    validations:
+      required: true
+
+  - type: textarea
+    id: errors
+    attributes:
+      label: Ошибки в chrome://extensions
+      description: Если есть блок «Ошибки» на карточке расширения — приложи текст.
+      render: text
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Проверено
+      options:
+        - label: Расширение включено в `chrome://extensions`
+          required: true
+        - label: Telegram Desktop установлен и открывает `tg://`
+          required: false
+        - label: Проблема повторяется при выключенном NetFix
+          required: false
+        - label: Проблема повторяется в другом Chromium-браузере
+          required: false

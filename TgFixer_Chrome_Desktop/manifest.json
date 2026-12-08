@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "TgFixer Desktop",
+  "version": "1.0.0",
+  "description": "Мгновенно перенаправляет ссылки t.me, telegram.me и telegram.dog в приложение Telegram Desktop без открытия самого сайта.",
+  "minimum_chrome_version": "101",
+  "permissions": [
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "*://t.me/*",
+    "*://*.t.me/*",
+    "*://telegram.me/*",
+    "*://*.telegram.me/*",
+    "*://telegram.dog/*",
+    "*://*.telegram.dog/*",
+    "*://youtube.com/*",
+    "*://*.youtube.com/*"
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "declarative_net_request": {
+    "rule_resources": [{
+      "id": "ruleset",
+      "enabled": true,
+      "path": "rules.json"
+    }]
+  }
+}

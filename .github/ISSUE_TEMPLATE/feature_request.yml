@@ -1,0 +1,38 @@
+name: Предложение
+description: Новый тип ссылок, улучшение или идея по интеграции.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую задачу это решает
+      placeholder: Ссылки из VK открываются в браузере, а не в Telegram.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Предлагаемое решение
+      placeholder: Добавить правило для vk.com/away.php?to=...
+    validations:
+      required: true
+
+  - type: input
+    id: example
+    attributes:
+      label: Пример ссылки
+      description: Без приватных данных.
+      placeholder: https://vk.com/away.php?to=https%3A%2F%2Ft.me%2Fdurov
+
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Ограничения проекта
+      description: Проект сознательно остаётся маленьким и декларативным.
+      options:
+        - label: Решение не требует JavaScript и новых разрешений
+          required: false
+        - label: Готов помочь с тестированием
+          required: false
